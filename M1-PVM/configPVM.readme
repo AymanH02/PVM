@@ -1,0 +1,45 @@
+Configuration pour utiliser PVM sous Linux
+avec SSH pour lancer des machines a distance
+dans une salle de machines LINUX
+
+Dans le .cshrc (configPVM.csh)
+ou dans le .bashrc (configPVM.sh) :
+-------------------------------------------------------------------
+#setenv PVM_ROOT /home/commun_depinfo/enseignants/lemarchand/TPPVMM1/PvmLinux/pvm3
+#setenv PVM_ROOT /home/share/pvm3
+setenv PVM_ARCH `${PVM_ROOT}/lib/pvmgetarch`
+setenv PATH "${PATH}:${PVM_ROOT}/lib:${PVM_ROOT}/bin/${PVM_ARCH}"
+setenv PVM_RSH /usr/bin/ssh
+
+if (! $?MANPATH ) then
+   setenv MANPATH "${PVM_ROOT}/man"
+else
+   setenv MANPATH "${MANPATH}:${PVM_ROOT}/man"
+endif
+-------------------------------------------------------------------
+
+lancement :
+------------------
+%  pvm 
+pvm> add 06mv010
+password: ****
+06mv010 added
+pvm> quit
+%
+------------------
+
+2 machines dans votre machine virtuelle, qui tourne
+
+compilation :
+
+----------------------------------------------------------
+lier avec libpvm3.a ($PVM_ROOT/lib/LINUX64/libpvm3.a)
+includes dans $PVM_ROOT/include
+
+pour le lancement de composantes, donner le chemin absolu 
+de l'exécutable dans le source C (pvm_spawn())
+----------------------------------------------------------
+
+
+
+

@@ -1,0 +1,30 @@
+2 possibilités pour utiliser PVM :
+
+1 -- Sur un systeme linux,
+installer les packages 'pvm' (pour EXECUTER des programmes)
+et 'pvm-dev' ou 'pvm-devel' (pour compiler)
+
+OU 
+2 -- 
+Utiliser la machine virtuelle Linux par d�faut � partir de WINDOWS
+
+
+PVM avec plusieurs machines physiques:
+
+pvm configParallele
+
+le fichier configParallele contient la liste des
+machines physiques à utiliser, avec localhost
+pour la machine locale, et des noms quelconques 
+pour les autres. Les adresses IP doivent correspondre à des
+machines allumées et tournant le linux standard. L'@ IP
+correspond à l'adresse de la machine avec l'avant dernier nombre + 5
+exemple: machine 172.18.2.171 sous Windows => 172.18.7.171 sous linux
+
+localhost ip=172.18.7.171
+machine2 ip=172.18.7.165
+machine3 ip=172.18.7.166
+
+au demarrage, le mot de passe de connexion du user est demandé pour chaque 
+machine physique utilisée
+
